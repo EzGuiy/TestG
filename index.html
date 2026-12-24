@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ผลการเรียน — 67091861</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="page-shell">
+    <main class="app-frame" aria-label="หน้าผลการเรียน">
+      <!-- Gradient Hero Header -->
+      <header class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="hero-icon" aria-hidden="true">🎓</span>
+            <span>ผลการเรียน</span>
+          </h1>
+          <div class="hero-badges">
+            <span class="hero-pill" id="studentIdPill">
+              <span aria-hidden="true">🎓</span>
+              <span id="studentIdText">67091861</span>
+            </span>
+            <span class="hero-pill" id="studentNameText">กวิน สุพจนันทบูลย์</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-stack">
+        <!-- CGPA Summary Card -->
+        <section class="card summary-card" aria-label="สรุปผลการเรียนสะสม">
+          <div class="gauge-wrap" aria-hidden="true">
+            <svg class="gauge-svg" viewBox="0 0 120 120">
+              <circle class="gauge-track" cx="60" cy="60" r="48" />
+              <circle class="gauge-progress" id="cgpaRing" cx="60" cy="60" r="48" />
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-value" id="cgpaValue">2.94</span>
+              <span class="gauge-label">CGPA</span>
+            </div>
+          </div>
+
+          <div class="summary-details">
+            <div class="status-badge" id="statusBadge">
+              <span aria-hidden="true">✨</span>
+              <span id="statusText">ดี</span>
+            </div>
+            <p class="summary-credits">
+              หน่วยกิตสะสม <strong id="totalCredits">89</strong>
+            </p>
+            <p class="summary-meta" id="summaryMeta">32 วิชา · 7 ภาคเรียน</p>
+            <p class="summary-asof" id="summaryAsOf">ณ ภาค 1/2569</p>
+          </div>
+        </section>
+
+        <!-- GPA & CGPA Chart Card -->
+        <section class="card chart-card" aria-label="กราฟ GPA รายภาค และ CGPA">
+          <div class="section-heading">
+            <span class="section-emoji" aria-hidden="true">📈</span>
+            <h2>GPA รายภาค และ CGPA</h2>
+          </div>
+
+          <div class="chart-stage" id="chartStage">
+            <svg id="gpaChart" class="gpa-chart" viewBox="0 0 360 185" role="img"
+              aria-label="กราฟแท่งแสดง GPA รายภาค และเส้นแสดง CGPA ตั้งแต่ภาค 1/67 ถึง 1/69"></svg>
+            <div class="chart-tooltip" id="chartTooltip" hidden></div>
+          </div>
+
+          <div class="chart-legend" aria-label="คำอธิบายกราฟ">
+            <span class="legend-item">
+              <span class="legend-dot legend-gpa" aria-hidden="true"></span>
+              <span>GPA</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot legend-cgpa" aria-hidden="true"></span>
+              <span>CGPA</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Grade Distribution Card -->
+        <section class="card grades-card" aria-label="สัดส่วนเกรด">
+          <div class="section-heading section-heading-wrap">
+            <div class="heading-inline">
+              <span class="section-emoji" aria-hidden="true">🎯</span>
+              <h2>สัดส่วนเกรด</h2>
+            </div>
+            <span class="section-hint">แตะที่เกรดเพื่อดูความหมาย</span>
+          </div>
+
+          <div class="grade-grid" id="gradeGrid"></div>
+        </section>
+
+        <!-- Academic Years Accordion List -->
+        <section class="years-list" id="yearsList" aria-label="ผลการเรียนแยกตามปีการศึกษา"></section>
+
+        <!-- Grade S Info Button -->
+        <button type="button" class="info-button" id="gradeSInfoBtn" aria-haspopup="dialog">
+          <span aria-hidden="true">📘</span>
+          <span>เกรด S คืออะไร? แตะดูคำอธิบาย</span>
+        </button>
+
+        <!-- Encouragement Banner -->
+        <div class="motivation-card" id="motivationCard">
+          <span aria-hidden="true">✨</span>
+          <span id="motivationText">ทำได้ดี อีกนิดเดียวก็แตะ 3.00 แล้ว</span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+          <p>ข้อมูลจำลองสำหรับทดสอบ UI เท่านั้น (Mockup Data)</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bottom-sheet / Modal Overlay -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-sheet" id="modalSheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title-group" id="modalTitleGroup">
+          <h3 id="modalTitle">รายละเอียด</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="ปิดหน้าต่าง">
+          ✕
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
